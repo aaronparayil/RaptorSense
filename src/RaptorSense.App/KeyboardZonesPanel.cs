@@ -82,7 +82,9 @@ sealed class KeyboardZonesPanel : UserControl
         var page = new StackPanel { Spacing = 14, Margin = new Thickness(28, 12, 28, 16), MaxWidth = 900 };
         page.Children.Add(new TextBlock
         {
-            Text = ThisLaptop.EneKeyboard is not null || ThisLaptop.TriedOrder is not null
+            Text = ThisLaptop.CheckedByAnOwner
+                ? L("This laptop's keyboard lights in four zones, left to right. Another owner of this model tried it and the colours came out right. Pick a colour for each zone, then Apply.")
+                : ThisLaptop.EneKeyboard is not null || ThisLaptop.TriedOrder is not null
                 ? L("This laptop's keyboard lights in four zones, left to right. Support for it is new and waiting for owners to try it, so please say how it went on GitHub. Pick a colour for each zone, then Apply.")
                 : L("This laptop's keyboard lights in four zones, left to right. It goes through the RaptorSense helper (see README: Fans and power modes). Pick a colour for each zone, then Apply."),
             TextWrapping = TextWrapping.Wrap,
@@ -90,7 +92,7 @@ sealed class KeyboardZonesPanel : UserControl
             Margin = new Thickness(4, 0, 0, 0),
         });
         page.Children.Add(new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), Children = { Look.Card(colours, L("Zone colours")), settingsCard } });
-        if (ThisLaptop.TriedOrder is not null)
+        if (ThisLaptop.TriedOrder is not null && !ThisLaptop.CheckedByAnOwner)
         {
             var forget = new Button { Content = L("Stop using this keyboard") };
             var note = Look.Note(L("You chose to use it after the test. RaptorSense hasn't been checked on this model."));

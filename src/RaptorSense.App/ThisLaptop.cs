@@ -15,9 +15,17 @@ static class ThisLaptop
     /// <summary>A 4-zone keyboard on an ENE controller, or null.</summary>
     public static EneKeyboard? EneKeyboard { get; } = Hardware.EneKeyboard.TryOpen(Model);
 
-    /// <summary>The order of firmware calls this laptop's owner saw light its 4-zone keyboard, if they tried it.</summary>
+    /// <summary>
+    /// The order of firmware calls that lights this laptop's 4-zone keyboard: the one its owner saw work in the test, or
+    /// the one another owner of this model reported (<see cref="LaptopModels.KeyboardTestPassed"/>).
+    /// </summary>
     public static FourZoneOrder? TriedOrder { get; } =
-        OperatingSystem.IsWindows() && EneKeyboard is null ? FourZoneTrial.Load(AppearanceSettings.Get(TriedKey), Model) : null;
+        !OperatingSystem.IsWindows() || EneKeyboard is not null ? null
+        : FourZoneTrial.Load(AppearanceSettings.Get(TriedKey), Model)
+          ?? (LaptopModels.PassedKeyboardTest(Model) is { } passed && !HasPerKeyKeyboard() ? passed : null);
+
+    /// <summary>Another owner of this model reported the keyboard test working, so this owner wasn't asked to run it.</summary>
+    public static bool CheckedByAnOwner => TriedOrder is not null && LaptopModels.PassedKeyboardTest(Model) is not null;
 
     /// <summary>
     /// The owner may try the keyboard's colours: a model where that is likely to work, with no other keyboard that

@@ -171,7 +171,13 @@ public sealed class AcerGamingWmi : IGamingFirmware, ILightBar, IFourZoneKeyboar
             zonesEnabledFor = order;
             switchOnError = null;
         }
-        catch (FirmwareException e) { switchOnError = e.Message; }
+        catch (FirmwareException e)
+        {
+            switchOnError = e.Message;
+            // The PHN16-71's SetGamingLED takes bytes, and its zones light without it: asking before every frame of an
+            // effect would only cost two firmware calls each time.
+            if (e.WrongType) zonesEnabledFor = order;
+        }
     }
 
     // The firmware is busy for a moment after a change and fails reads with "Generic failure" meanwhile,
@@ -217,10 +223,14 @@ public sealed class AcerGamingWmi : IGamingFirmware, ILightBar, IFourZoneKeyboar
             using var result = instance.InvokeMethod(method, parameters, null);
             return Convert.ToUInt64(result["gmOutput"]);
         }
-        // The last three: this model's method takes another type of value.
-        catch (Exception e) when (e is ManagementException or COMException or InvalidCastException or OverflowException or FormatException)
+        catch (Exception e) when (e is ManagementException or COMException)
         {
             throw new FirmwareException($"{method}({Describe(input)}) was refused: {e.Message.Trim()}");
+        }
+        // This model's method takes another type of value.
+        catch (Exception e) when (e is InvalidCastException or OverflowException or FormatException)
+        {
+            throw new FirmwareException($"{method}({Describe(input)}) was refused: {e.Message.Trim()}") { WrongType = true };
         }
     }
 

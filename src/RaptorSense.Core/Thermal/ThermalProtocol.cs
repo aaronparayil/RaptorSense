@@ -17,13 +17,13 @@ public static class ThermalProtocol
     /// Which helper this is. Raise it whenever the helper changes, so the app offers to update an installed one.
     /// Helpers from before 1.8.5 send none, which reads as 0.
     /// </summary>
-    public const int HelperRevision = 5;   // 2: the 4-zone keyboard; 3: zone frames without the read-back; 4: Nitro fans; 5: the keyboard test
+    public const int HelperRevision = 6;   // 2: the 4-zone keyboard; 3: zone frames without the read-back; 4: Nitro fans; 5: the keyboard test; 6: fewer firmware calls per zone frame
 
     /// <summary>
-    /// The oldest helper that does everything on this model. Revision 5 only added the keyboard test, so the laptops
-    /// that can't be tested that way aren't asked to update.
+    /// The oldest helper that does everything on this model. Revisions 5 and 6 changed only the keyboard test and what
+    /// follows it, so the laptops that can't be tested that way aren't asked to update.
     /// </summary>
-    public static int RevisionNeeded(string? model) => LaptopModels.MayTryFourZoneKeyboard(model) ? TrialRevision : 4;
+    public static int RevisionNeeded(string? model) => LaptopModels.MayTryFourZoneKeyboard(model) ? HelperRevision : 4;
 
     /// <summary>The first revision that takes a keyboard test (<see cref="FourZoneRequest.Trial"/>).</summary>
     public const int TrialRevision = 5;

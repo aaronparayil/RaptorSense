@@ -76,26 +76,35 @@ public sealed class CollectionTests
             var levels = new List<double>();
             var frame = new Frame();
             Run(effect, new DemoAudio(), speed, 1200, frame, _ => levels.Add(KeyGeometry.Cells.Average(c => Luminance(frame[c]))));
-
-            // Turning points that differ from the one before by at least 0.1.
-            var turns = new List<int>();
-            double extreme = levels[0];
-            int direction = 0;
-            for (int i = 1; i < levels.Count; i++)
-            {
-                double change = levels[i] - extreme;
-                if (direction >= 0 && change <= -0.1 || direction <= 0 && change >= 0.1)
-                {
-                    turns.Add(i);
-                    direction = Math.Sign(change);
-                    extreme = levels[i];
-                }
-                else if (direction > 0 && levels[i] > extreme || direction < 0 && levels[i] < extreme) extreme = levels[i];
-            }
-            int worst = 0;
-            for (int i = 0; i < turns.Count; i++) worst = Math.Max(worst, turns.Count(t => t >= turns[i] && t < turns[i] + 60));
+            int worst = MostSwingsInASecond(levels);
             Assert.True(worst <= 6, $"{id} at speed {speed}: {worst} brightness swings within one second (at most 6 allowed, 3 flashes)");
         }
+    }
+
+    /// <summary>
+    /// The most rises and falls of brightness by a tenth or more within any second (60 frames) of <paramref name="levels"/>.
+    /// Two of them make one flash.
+    /// </summary>
+    internal static int MostSwingsInASecond(IReadOnlyList<double> levels)
+    {
+        // Turning points that differ from the one before by at least 0.1.
+        var turns = new List<int>();
+        double extreme = levels[0];
+        int direction = 0;
+        for (int i = 1; i < levels.Count; i++)
+        {
+            double change = levels[i] - extreme;
+            if (direction >= 0 && change <= -0.1 || direction <= 0 && change >= 0.1)
+            {
+                turns.Add(i);
+                direction = Math.Sign(change);
+                extreme = levels[i];
+            }
+            else if (direction > 0 && levels[i] > extreme || direction < 0 && levels[i] < extreme) extreme = levels[i];
+        }
+        int worst = 0;
+        for (int i = 0; i < turns.Count; i++) worst = Math.Max(worst, turns.Count(t => t >= turns[i] && t < turns[i] + 60));
+        return worst;
     }
 
     [Theory]
@@ -173,7 +182,7 @@ public sealed class CollectionTests
         new(time, realTime, 1 / 60.0, new EffectSettings(), null, []);
 
     /// <summary>Plays an effect at 60 fps with the demo music and a key press six times a second.</summary>
-    static void Run(IEffect effect, DemoAudio audio, double speed, int frames, Frame frame, Action<int> after)
+    internal static void Run(IEffect effect, DemoAudio audio, double speed, int frames, Frame frame, Action<int> after)
     {
         var settings = new EffectSettings { Speed = speed };
         double time = 0;
@@ -190,7 +199,7 @@ public sealed class CollectionTests
     }
 
     /// <summary>Relative luminance 0..1 of a key's colour, as the screen flash rules define it.</summary>
-    static double Luminance(Rgb c)
+    internal static double Luminance(Rgb c)
     {
         static double Linear(byte v)
         {

@@ -1,6 +1,7 @@
 using System.Management;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using RaptorSense.Hardware;
 
 namespace RaptorSense.Thermal;
 
@@ -31,7 +32,7 @@ public static class LaptopModels
     /// <summary>
     /// Laptops whose owners got a 4-zone keyboard lit on Linux through the same firmware calls (docs/protocol.md), but
     /// that haven't been tried with RaptorSense. Their owner can choose to try the keyboard's colours; nothing else.
-    /// A model moves to <see cref="FourZoneKeyboards"/> once an owner's report says it works.
+    /// Once an owner's report says the test worked, the model goes in <see cref="KeyboardTestPassed"/> too.
     /// </summary>
     public static readonly IReadOnlyList<string> KeyboardCandidates =
     [
@@ -39,6 +40,23 @@ public static class LaptopModels
         "PH315-52", "PH315-53", "PH315-54", "PH315-55", "PH317-53",
         "AN515-45", "AN515-55", "AN515-56", "AN515-58", "AN517-41",
     ];
+
+    /// <summary>
+    /// Candidates whose owner ran the keyboard test and saw the right colours, with the order of calls that worked. They
+    /// stay in <see cref="KeyboardCandidates"/>: the helper still takes their changes as tests, which change only the
+    /// keyboard's colours and read nothing back (on the PHN16-71 the zones read back as masks, not colours). The app uses
+    /// the keyboard on these without asking for the test first. PHN16-71: issue 4, 2026-11-28.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, FourZoneOrder> KeyboardTestPassed = new Dictionary<string, FourZoneOrder>
+    {
+        ["PHN16-71"] = FourZoneOrder.ZonesFirst,
+    };
+
+    /// <summary>The order that lit this model's keyboard in an owner's test, or null.</summary>
+    public static FourZoneOrder? PassedKeyboardTest(string? model) =>
+        MayTryFourZoneKeyboard(model)
+            ? KeyboardTestPassed.Where(passed => Matches(model?.Split('/')[0], [passed.Key])).Select(passed => (FourZoneOrder?)passed.Value).FirstOrDefault()
+            : null;
 
     /// <summary>The owner may try the 4-zone keyboard here: likely to work, not checked.</summary>
     public static bool MayTryFourZoneKeyboard(string? model) =>

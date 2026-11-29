@@ -145,6 +145,28 @@ public sealed class FourZoneTrialTests
         Assert.Contains("StaticFirst: red, green, blue, white from left to right", report);
     }
 
+    [Theory]
+    [InlineData("Predator PHN16-71", FourZoneOrder.ZonesFirst)]
+    [InlineData(" Predator PHN16-71/EQE_RTX ", FourZoneOrder.ZonesFirst)]
+    [InlineData("Predator PHN16-72", null)]
+    [InlineData("Predator PHN16-71X", null)]
+    [InlineData("Predator PH16-71", null)]
+    [InlineData("Nitro AN515-57", null)]
+    [InlineData(null, null)]
+    public void AModelAnOwnerTestedNeedsNoTest(string? model, FourZoneOrder? order) =>
+        Assert.Equal(order, LaptopModels.PassedKeyboardTest(model));
+
+    [Fact]
+    public void AModelAnOwnerTestedStaysATestToTheHelper()
+    {
+        // The helper takes its changes as tests: colours only, nothing read back, and only on a candidate.
+        Assert.All(LaptopModels.KeyboardTestPassed.Keys, code => Assert.Contains(code, LaptopModels.KeyboardCandidates));
+        Assert.All(LaptopModels.KeyboardTestPassed.Keys, code => Assert.DoesNotContain(code, LaptopModels.FourZoneKeyboards));
+        var change = new FourZoneRequest { Colors = ["FF0000"], Trial = true, Order = FourZoneOrder.ZonesFirst, Confirm = false };
+        Assert.True(LaptopModels.AllowsKeyboard("Predator PHN16-71", change));
+        Assert.False(LaptopModels.AllowsKeyboard("Predator PHN16-71", change with { Trial = false }));
+    }
+
     [Fact]
     public void OnlyLaptopsThatCanBeTriedAreAskedToUpdateTheirHelper()
     {

@@ -97,8 +97,9 @@ public static class Effects
     };
 
     /// <summary>
-    /// The effects for the Nitro 5's 4-zone keyboard (NitroEffects.cs): made for four zones, not the Helios's per-key
-    /// effects averaged down. Static colour, painting and the Animations tab's animation are shared.
+    /// The effects for every 4-zone keyboard (NitroEffects.cs and MoreZoneEffects.cs), first made for the Nitro 5: made
+    /// for four zones, not the Helios's per-key effects averaged down. Static colour, painting and the Animations tab's
+    /// animation are shared.
     /// </summary>
     public static IReadOnlyList<IEffect> Nitro { get; } =
     [
@@ -107,12 +108,14 @@ public static class Effects
         // Animated
         new ColourDriftEffect(), new TwoToneSweepEffect(), new ScannerEffect(), new FillEffect(),
         new LavaLampEffect(), new PartyEffect(), new SirenEffect(),
+        new ZoneBreathingWaveEffect(), new ColourChaseEffect(), new PastelDreamEffect(), new ZoneCometEffect(),
         // Nature
         new OceanEffect(), new EmbersEffect(), new DayAndNightEffect(),
+        new NorthernLightsEffect(), new ForestLightEffect(), new StarryNightEffect(), new ZoneCandlelightEffect(),
         // Music
-        new MusicZonesEffect(), new BeatColourEffect(),
+        new MusicZonesEffect(), new BeatColourEffect(), new LevelMeterEffect(), new MusicFlowEffect(),
         // Typing
-        new ZoneFlashEffect(), new TypingRippleEffect(), new ZoneHeatEffect(), new TypingSpeedEffect(),
+        new ZoneFlashEffect(), new TypingRippleEffect(), new ZoneHeatEffect(), new TypingSpeedEffect(), new TypingRainbowEffect(),
     ];
 
     /// <summary>The effects that keyboard can show.</summary>

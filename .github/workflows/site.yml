@@ -6,7 +6,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: [site/**, docs/*.png, docs/*.gif, .github/workflows/site.yml]
+    paths: [site/**, docs/*.png, docs/demo.mp4, docs/demo-poster.jpg, .github/workflows/site.yml]
   workflow_dispatch:
   workflow_call:
 
@@ -37,13 +37,17 @@ jobs:
         run: |
           mkdir -p _site/media
           cp -r site/. _site/
-          cp docs/demo.gif docs/gallery.png docs/screenshot.png docs/animations.png _site/media/
+          cp docs/demo.mp4 docs/demo-poster.jpg docs/gallery.png docs/screenshot.png docs/animations.png _site/media/
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+      # The deploy step looks the upload up by its name, and GitHub doesn't always list it straight away (seen 2026-11-24).
+      - name: Give the upload time to be listed
+        run: sleep 25
 
       - id: deployment
         uses: actions/deploy-pages@v4
