@@ -32,6 +32,9 @@ plus fan and power control. No account, no telemetry.
 Created by [aaronparayil](https://github.com/aaronparayil). Free and open source, forever. Built with the help of
 [Claude Code](https://claude.com/claude-code), and tested on real laptops.
 
+**New in 1.9.1:** the Helios Neo 16 PHN16-71's keyboard [passed an owner's test](https://github.com/aaronparayil/RaptorSense/issues/4),
+so it lights without one.
+
 **New in 1.9:** [more keyboards to try](#will-it-work-on-my-laptop), untested by us, and it can run
 [beside PreySense](#beside-preysense).
 
@@ -42,7 +45,7 @@ all here to read or [build yourself](#build-from-source). Tested on the **Predat
 
 ## Where it stands
 
-The current release is **1.9**, for Windows. One download works on both tested laptops: the app reads the laptop's
+The current release is **1.9.1**, for Windows. One download works on both tested laptops: the app reads the laptop's
 model when it starts and shows what works on it.
 
 | | Predator Helios 16 PH16-71 | Nitro 5 AN515-57 |
@@ -102,7 +105,8 @@ Check yours on the [website](https://aaronkp.tech/RaptorSense/#laptops), or here
 |---|---|---|
 | **Tested by us** | Helios 16 PH16-71, Nitro 5 AN515-57 | See [Where it stands](#where-it-stands) |
 | **Should be found by itself, not tried by us** | Helios Neo 16S PHN16S-71, Helios Neo 16 PHN16-73, Nitro V 16S ANV16S-41, Nitro 16S AN16S-61 | Lighting in four zones; fans and power read-only |
-| **Keyboard test, not tried by us** | Helios Neo PHN14-51, PHN16-71, PHN16-72, PHN18-71; Helios 300 PH315-52 to -55, PH317-53; Nitro 5 AN515-45, -55, -56, -58, AN517-41 | Lighting in four zones if the test shows the right colours; fans and power read-only |
+| **Tested by an owner** | Helios Neo 16 PHN16-71 | Lighting in four zones, no test needed; needs fan control installed. Fans and power read-only |
+| **Keyboard test, not tried by us** | Helios Neo PHN14-51, PHN16-72, PHN18-71; Helios 300 PH315-52 to -55, PH317-53; Nitro 5 AN515-45, -55, -56, -58, AN517-41 | Lighting in four zones if the test shows the right colours; fans and power read-only |
 | **We need a report** | Helios 16 PH16-72 and PH16-73, Helios 18, anything else | Per-key lighting only if its keyboard is a known one; fans and power read-only |
 
 Tested on two machines so far: **Predator Helios 16 PH16-71** (BIOS V1.18, per-key keyboard `04F2:0117`) and
@@ -113,10 +117,12 @@ when it starts and shows what works on it. Windows only for now; Linux is [in pr
   new and **untested by us**: they follow what other projects found out on those laptops. The app asks the keyboard what it
   is before sending anything, needs no admin rights for it, and leaves fans and power read-only. If you have one, please
   [tell us how it went](https://github.com/aaronparayil/RaptorSense/issues/new?template=laptop-report.yml).
-- **Other 4-zone keyboards, by test.** On the Helios Neo PHN14-51, PHN16-71, PHN16-72 and PHN18-71, the Helios 300 PH315-52 to
+- **Other 4-zone keyboards, by test.** On the Helios Neo PHN14-51, PHN16-72 and PHN18-71, the Helios 300 PH315-52 to
   -55 and PH317-53, and the Nitro 5 AN515-45, -55, -56, -58 and AN517-41, owners lit the keyboard on Linux the way
   RaptorSense lights the Nitro below. **We haven't tried them**, so a **Keyboard test** tab lets you: it shows four colours,
   asks what you see, and only then uses the keyboard. It changes nothing but the keyboard's colours and needs the helper.
+- **Helios Neo 16 PHN16-71:** an owner ran the test and saw the right colours, so since 1.9.1 the app uses that keyboard
+  without asking for the test. It still changes only the keyboard's colours there; fans and power stay read-only.
 - **Per-key lighting** looks for keyboards `04F2:0117`, `011A` and `0119`. If yours isn't one of these and isn't a
   4-zone keyboard listed here, the app says "Keyboard not found" and does nothing. A similar keyboard may have its keys
   mapped differently.
@@ -185,7 +191,8 @@ changed the helper too.
 | Start-up light show: a few seconds of rainbow, strobes and flashes when RaptorSense starts | Works on both keyboards. **Off unless you switch it on** (Lighting tab), because it flashes |
 | Nitro 5 AN515-57: 4-zone keyboard with a colour per zone, the keyboard's own effects, 16 zone effects, and fans | Works; needs fan control installed. At most ten changes a second, so it is less smooth than per-key |
 | 4-zone keyboards on an `ENEK5130` chip, with the same zone effects, up to 15 changes a second, no admin rights | New in 1.9; not tried by us |
-| Keyboard test for 14 more 4-zone models | New in 1.9; not tried by us. Needs the helper, changes only colours |
+| Keyboard test for 13 more 4-zone models | New in 1.9; not tried by us. Needs the helper, changes only colours |
+| Helios Neo 16 PHN16-71: 4-zone keyboard with the same zone effects | New in 1.9.1, after an owner's test; not tried by us. Needs the helper |
 | Lighting only, beside PreySense | New in 1.9; not tried with PreySense itself yet |
 | Power profiles, fans (Auto / Max / Custom) and live temperatures | Works; needs fan control installed (a button on the Performance tab). Changes nothing on models that haven't been tested |
 | Rear light bar: a colour per zone, brightness, and its 6 built-in animations | Works; needs fan control installed. No live effects or music sync on it yet |

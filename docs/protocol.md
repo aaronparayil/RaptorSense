@@ -249,6 +249,19 @@ Gathered on 2026-11-24, **not measured by RaptorSense**. Owners of these laptops
   a PHN14-51 ([Linuwu-Sense issue 150](https://github.com/0x7375646F/Linuwu-Sense/issues/150)): `SetGamingKBBacklight`
   `00 00 64 00 00 00 00 00 03 01 …`, then switch the zones on and colour them. The test tries the first and offers the second.
 
+What owners reported with 1.9.0:
+
+- **PHN16-71, passed** ([issue 4](https://github.com/aaronparayil/RaptorSense/issues/4), 2026-11-28): *ZonesFirst* showed
+  red, green, blue and white in the right places, and effects, music and typing worked. Here `SetGamingLED` and
+  `SetGamingKBBacklight` take `UInt8[]` and `SetGamingRgbKb` takes `UInt64`. The zones read back
+  `FF00 FF0000 FF000000 FFFFFF00`, which is what was asked (the zone masks) rather than the colours, so reading back
+  proves nothing on this model. `SetGamingLED(0xF0000000008)` was refused as the wrong type of value and the keys lit
+  anyway; since helper revision 6 the app doesn't ask again before every change. It is in
+  `LaptopModels.KeyboardTestPassed`, so the app uses the keyboard without the test, still as a test to the helper
+  (colours only, nothing read back).
+- **PHN16-72** ([issue 3](https://github.com/aaronparayil/RaptorSense/issues/3), 2026-11-24): lit in zones, with effects,
+  music and typing working, beside PreySense. The report doesn't say which order, so it stays a candidate for now.
+
 The test sends red, green, blue and white once its owner presses Start, and asks what they saw. The helper passes it on only
 on a listed model and only for the keyboard's colours; fans, power and the light bar stay refused. Nothing the firmware
 answers is taken as proof, because some keyboards accept colours they don't show. The report says how the methods take

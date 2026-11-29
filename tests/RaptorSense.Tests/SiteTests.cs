@@ -65,8 +65,9 @@ public sealed class SiteTests
     public void The_site_lists_the_models_the_app_does()
     {
         Assert.Equal(LaptopModels.Verified.Concat(LaptopModels.FourZoneKeyboards).Order(), ModelsListedAs("tested").Order());
-        Assert.Equal(LaptopModels.KeyboardCandidates.Order(), ModelsListedAs("test").Order());
-        var all = new[] { "tested", "found", "test", "report" }.SelectMany(ModelsListedAs).ToList();
+        Assert.Equal(LaptopModels.KeyboardTestPassed.Keys.Order(), ModelsListedAs("owner").Order());
+        Assert.Equal(LaptopModels.KeyboardCandidates.Except(LaptopModels.KeyboardTestPassed.Keys).Order(), ModelsListedAs("test").Order());
+        var all = new[] { "tested", "owner", "found", "test", "report" }.SelectMany(ModelsListedAs).ToList();
         Assert.Equal(all.Distinct().Count(), all.Count);
         Assert.Equal(all.Order(), Regex.Matches(File.ReadAllText(Path.Combine(Site, "index.html")), "data-model=\"([^\"]+)\"").Select(m => m.Groups[1].Value).Order());
     }

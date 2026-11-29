@@ -9,6 +9,7 @@ const ALIASES = { "PH16S-71": "PHN16S-71" };
 
 const WORDS = {
   tested: ["Yes, it's tested", "RaptorSense was made and tested on this laptop."],
+  owner: ["Yes, an owner tested it", "An owner of this model ran the keyboard test and saw the right colours, so since 1.9.1 RaptorSense lights it in four zones without the test. Install the helper on the Performance tab first. Fans and power stay read-only. Please tell us how it goes."],
   found: ["It should light, but we haven't tried it", "Owners of this model report a keyboard chip that RaptorSense knows since 1.9. Close PredatorSense or NitroSense, start RaptorSense, and the Lighting tab should say it has 4 lighting zones. Fans and power stay read-only. Please tell us how it goes."],
   test: ["You can try it", "Install the helper on the Performance tab, then open the Keyboard test tab. It shows four colours and asks what you see. It changes only the keyboard's colours; fans and power stay read-only. Some of these have more than one kind of keyboard, so your report helps either way."],
   report: ["Not yet: we need a report", "Nobody has told us for sure which keyboard this model has. The laptop report asks for one PowerShell command that only reads the model, the BIOS version and the connected keyboard."],

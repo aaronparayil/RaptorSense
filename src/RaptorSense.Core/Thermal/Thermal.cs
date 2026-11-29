@@ -37,4 +37,8 @@ public interface IGamingFirmware : IDisposable
     void SetCustomFanSpeeds(int cpuPercent, int gpuPercent);
 }
 
-public sealed class FirmwareException(string message) : Exception(message);
+public sealed class FirmwareException(string message) : Exception(message)
+{
+    /// <summary>The method takes another kind of value on this model, so asking again the same way can't work.</summary>
+    public bool WrongType { get; init; }
+}

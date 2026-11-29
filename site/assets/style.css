@@ -195,6 +195,8 @@ td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
 .models ul { list-style: none; margin: 14px 0 0; padding: 0; font-size: 14.5px; color: var(--muted); }
 .models li { padding: 4px 8px; margin: 0 -8px; border-radius: 4px; display: flex; justify-content: space-between; gap: 12px; }
 .models li b { white-space: nowrap; font-weight: 500; }
+.models .also { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.models h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 15px; }
 .models li.hit { background: rgba(255, 143, 63, 0.14); color: var(--text); }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); flex: none; }
 .dot.ok { background: var(--ok); }
