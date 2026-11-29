@@ -51,7 +51,7 @@ model when it starts and shows what works on it.
 | | Predator Helios 16 PH16-71 | Nitro 5 AN515-57 |
 |---|---|---|
 | Keyboard lighting | Every key on its own, 60 fps, no admin rights | Four zones, about ten changes a second; needs fan control installed |
-| Effects | 96, plus 14 music and 23 typing effects, and the keyboard's 13 built-in ones, all in a gallery of live previews | 16 made for four zones (2 follow music, 4 react to typing), and the keyboard's 5 built-in ones |
+| Effects | 96, plus 14 music and 23 typing effects, and the keyboard's 13 built-in ones, all in a gallery of live previews | 27 made for four zones (4 follow music, 5 react to typing), and the keyboard's 5 built-in ones |
 | Static colour, painting, your own animations | Works, key by key | Works, zone by zone: each zone shows the average of its keys |
 | Fans (Auto, Max, Custom) and temperatures | Works | Works |
 | Power modes | Works | Not offered yet: not checked on this model |
