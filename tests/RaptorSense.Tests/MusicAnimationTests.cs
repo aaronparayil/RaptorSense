@@ -19,6 +19,7 @@ public sealed class MusicAnimationTests
     {
         public float Bass { get; set; }
         public float Level { get; set; }
+        public float Volume => Level;
         public int Analyses { get; private set; }
 
         public float[] GetBands(int count)
@@ -110,6 +111,27 @@ public sealed class MusicAnimationTests
     public void The_drum_is_still_found_over_a_bass_note_that_never_stops()
     {
         Assert.InRange(CountBeats(Music(12, 120, drone: true), skipSeconds: 2), 19, 21);
+    }
+
+    [Fact]
+    public void Absolute_output_volume_follows_sample_amplitude()
+    {
+        static float Measure(float amplitude)
+        {
+            var analyzer = new SpectrumAnalyzer(SampleRate);
+            var samples = Enumerable.Range(0, 2048)
+                .Select(i => (float)(amplitude * Math.Sin(2 * Math.PI * 440 * i / SampleRate)))
+                .ToArray();
+            analyzer.Add(samples);
+            analyzer.GetBands(16);
+            return analyzer.Volume;
+        }
+
+        float whisper = Measure(0.01f);
+        float louder = Measure(0.2f);
+        Assert.InRange(whisper, 0.01f, 0.02f);
+        Assert.InRange(louder, 0.25f, 0.30f);
+        Assert.True(louder > whisper * 15);
     }
 
     /// <summary>

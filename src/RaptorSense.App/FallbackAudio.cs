@@ -24,6 +24,8 @@ sealed class FallbackAudio(IAudioSpectrum? real) : IAudioSpectrum
 
     public float Level => usingReal ? real!.Level : demo.Level;
 
+    public float Volume => usingReal ? real!.Volume : demo.Volume;
+
     public float[] GetBands(int count)
     {
         double now = clock.Elapsed.TotalSeconds;

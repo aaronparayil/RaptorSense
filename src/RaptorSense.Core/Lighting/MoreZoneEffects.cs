@@ -173,8 +173,8 @@ public sealed class LevelMeterEffect : ZoneEffect
     protected override void RenderZones(Rgb[] zones, in EffectContext ctx)
     {
         if (ctx.Audio is null) return;
-        ctx.Audio.GetBands(Zones);   // refreshes Level
-        double level = Math.Clamp(ctx.Audio.Level * 1.6, 0, 1);
+        ctx.Audio.GetBands(Zones);   // refreshes Volume
+        double level = Math.Clamp(ctx.Audio.Volume, 0, 1);
         double dt = Math.Clamp(ctx.DeltaTime, 0, 0.2);
         // Rises quickly but not at once, and falls slowly: the meter moves, it doesn't flicker.
         shown += level > shown ? Math.Min(level - shown, dt * 4) : Math.Max(level - shown, -dt * 1.2);
