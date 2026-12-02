@@ -43,5 +43,16 @@
     "frames": 12,
     "music": null,
     "added": "2026-11-20"
+  },
+  {
+    "file": "ping-pong.json",
+    "name": "Ping Pong",
+    "author": "Anon",
+    "about": "Tried to make an animation like ping pong",
+    "frames": 13,
+    "music": null,
+    "added": "2026-12-02",
+    "login": "aaronparayil",
+    "issue": 7
   }
 ]
