@@ -18,6 +18,8 @@ public sealed class DemoAudio : IAudioSpectrum
 
     public float Level => level;
 
+    public float Volume => level;
+
     public float[] GetBands(int count)
     {
         var bands = new float[Math.Max(count, 0)];

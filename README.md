@@ -109,6 +109,8 @@ Check yours on the [website](https://aaronkp.tech/RaptorSense/#laptops), or here
 | **Keyboard test, not tried by us** | Helios Neo PHN14-51, PHN16-72, PHN18-71; Helios 300 PH315-52 to -55, PH317-53; Nitro 5 AN515-45, -55, -56, -58, AN517-41 | Lighting in four zones if the test shows the right colours; fans and power read-only |
 | **We need a report** | Helios 16 PH16-72 and PH16-73, Helios 18, anything else | Per-key lighting only if its keyboard is a known one; fans and power read-only |
 
+An owner reports that the **Helios Neo 16 AI PHN16-73**'s ENE keyboard lights in the correct zones and responds to music and typing effects. Fan, power and light-bar controls remain unverified.
+
 Tested on two machines so far: **Predator Helios 16 PH16-71** (BIOS V1.18, per-key keyboard `04F2:0117`) and
 **Nitro 5 AN515-57** (BIOS V1.22, 4-zone keyboard). One download works on both: the app reads the laptop's model
 when it starts and shows what works on it. Windows only for now; Linux is [in progress](#where-it-stands).

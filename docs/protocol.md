@@ -214,8 +214,8 @@ Still to check on the AN515-57: the effect modes other than 2, the wave directio
 
 - **Where:** an I2C HID device named `ENEK5130`, ids `0CF2:5130`. A Windows path holds the name, not the ids, so the
   ids are read with `HidD_GetAttributes`. No administrator rights.
-- **Reported on:** PHN16S-71, ANV16S-41, AN16S-61 (static colours and effects seen working), PHN16-73 (same chip, less
-  checked). **Not** on the PHN16-72 in [kbrgb issue 9](https://github.com/shwetankg07/kbrgb/issues/9): that one has
+- **Reported on:** PHN16S-71, ANV16S-41, AN16S-61 (static colours and effects seen working), and PHN16-73 (same chip, less
+  checked; an [RaptorSense owner report](https://github.com/aaronparayil/RaptorSense/issues/5) confirms the keyboard lit in the right zones and music and typing effects worked on Windows). Fans, power and light-bar control were not checked. **Not** on the PHN16-72 in [kbrgb issue 9](https://github.com/shwetankg07/kbrgb/issues/9): that one has
   `1025174B` / `6243:0001`, which refuses the reports below.
 - **The gaming firmware is no use on these:** it accepts 4-zone colours and answers OK, but the lights don't change.
 - **Asking first** (feature reports, nothing lights up): read `A1` (11 bytes: `A1 count target…`), where target `21` is the

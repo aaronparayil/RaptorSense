@@ -10,9 +10,11 @@ public sealed class NitroEffectTests
     sealed class FakeAudio(params float[] levels) : IAudioSpectrum
     {
         public float[] Levels = levels;
+        public float? VolumeOverride { get; set; }
         public float[] GetBands(int count) => [.. Enumerable.Range(0, count).Select(i => i < Levels.Length ? Levels[i] : 0f)];
         public float Bass => Levels.Length > 0 ? Levels[0] : 0;
         public float Level => Levels.Length > 0 ? Levels.Average() : 0;
+        public float Volume => VolumeOverride ?? Level;
         public void Dispose() { }
     }
 
@@ -138,9 +140,13 @@ public sealed class NitroEffectTests
     public void TheLevelMeterFillsWithTheMusicAndEmptiesSlowly()
     {
         var effect = new LevelMeterEffect();
-        var loud = new FakeAudio(1f, 1f, 1f, 1f);
+        var loud = new FakeAudio(1f, 1f, 1f, 1f) { VolumeOverride = 1f };
+        var whisper = new FakeAudio(1f, 1f, 1f, 1f) { VolumeOverride = 0.02f };
         var frame = new Frame();
-        for (int i = 0; i < 10; i++) { frame = new Frame(); effect.Render(frame, At(i * 0.1, loud)); }
+        for (int i = 0; i < 10; i++) { frame = new Frame(); effect.Render(frame, At(i * 0.1, whisper)); }
+        Assert.True(effect.Shown < 0.1, "a whisper does not fill the meter from its normalized spectrum");
+
+        for (int i = 10; i < 20; i++) { frame = new Frame(); effect.Render(frame, At(i * 0.1, loud)); }
         var zones = Zones(frame);
         Assert.True(zones[3].R > 200 && zones[3].G < 40, "red on the right when loud");
         Assert.True(zones[0].G > 200 && zones[0].R < 40, "green on the left");

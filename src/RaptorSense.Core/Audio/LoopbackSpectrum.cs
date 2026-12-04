@@ -23,6 +23,8 @@ public sealed class LoopbackSpectrum : IAudioSpectrum
 
     public float Level => analyzer.Level;
 
+    public float Volume => analyzer.Volume;
+
     public LoopbackSpectrum()
     {
         capture = new QuickLoopbackCapture();

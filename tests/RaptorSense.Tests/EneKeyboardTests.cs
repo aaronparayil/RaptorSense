@@ -109,6 +109,7 @@ public sealed class EneKeyboardTests
     [Theory]
     [InlineData("Predator PHN16S-71", 0)]
     [InlineData("Predator PHN16S-71/Macan_ARX", 0)]
+    [InlineData("Predator PHN16-73", 2)]
     [InlineData("Nitro AN16S-61", 2)]
     [InlineData("Predator PHN16S-71X", 2)]
     [InlineData(null, 2)]
@@ -209,6 +210,7 @@ public sealed class EneKeyboardTests
 
     [Theory]
     [InlineData("Predator PHN16S-71", true, LaptopLayout.FourZones)]
+    [InlineData("Predator PHN16-73", true, LaptopLayout.FourZones)]
     [InlineData(null, true, LaptopLayout.FourZones)]
     [InlineData("Predator PHN16S-71", false, LaptopLayout.Helios)]
     [InlineData("Predator PH16-71", true, LaptopLayout.Helios)]   // a model known to light another way keeps its own

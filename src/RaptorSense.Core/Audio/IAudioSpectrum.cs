@@ -11,4 +11,7 @@ public interface IAudioSpectrum : IDisposable
 
     /// <summary>Overall level 0..1, from the most recent <see cref="GetBands"/> call.</summary>
     float Level { get; }
+
+    /// <summary>Absolute output volume 0..1, from the most recent <see cref="GetBands"/> call.</summary>
+    float Volume { get; }
 }

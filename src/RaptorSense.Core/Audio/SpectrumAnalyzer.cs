@@ -36,6 +36,9 @@ public sealed class SpectrumAnalyzer
     /// <summary>Overall level 0..1 (the average band), from the most recent <see cref="GetBands"/> call.</summary>
     public float Level { get; private set; }
 
+    /// <summary>Absolute output volume 0..1, scaled from the recent samples' RMS level.</summary>
+    public float Volume { get; private set; }
+
     /// <summary>Adds the newest samples. Safe to call from the capture thread while another thread reads bands.</summary>
     public void Add(ReadOnlySpan<float> samples)
     {
@@ -54,10 +57,17 @@ public sealed class SpectrumAnalyzer
     {
         if (smoothed.Length != count) smoothed = new float[count];
 
+        double meanSquare = 0;
         lock (bufferLock)
         {
-            for (int i = 0; i < FftSize; i++) fft[i] = new Complex(ring[(ringPos + i) % FftSize] * window[i], 0);
+            for (int i = 0; i < FftSize; i++)
+            {
+                float sample = ring[(ringPos + i) % FftSize];
+                meanSquare += sample * sample;
+                fft[i] = new Complex(sample * window[i], 0);
+            }
         }
+        Volume = silent ? 0 : (float)Math.Clamp(Math.Sqrt(meanSquare / FftSize) * 2, 0, 1);
 
         var raw = new double[count];
         double rawBass = 0;
