@@ -148,6 +148,7 @@ public sealed class FourZoneTrialTests
     [Theory]
     [InlineData("Predator PHN16-71", FourZoneOrder.ZonesFirst)]
     [InlineData(" Predator PHN16-71/EQE_RTX ", FourZoneOrder.ZonesFirst)]
+    [InlineData("Nitro AN515-58", FourZoneOrder.ZonesFirst)]
     [InlineData("Predator PHN16-72", null)]
     [InlineData("Predator PHN16-71X", null)]
     [InlineData("Predator PH16-71", null)]
