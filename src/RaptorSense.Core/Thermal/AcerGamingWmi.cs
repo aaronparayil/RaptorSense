@@ -220,7 +220,7 @@ public sealed class AcerGamingWmi : IGamingFirmware, ILightBar, IFourZoneKeyboar
         {
             using var parameters = instance.GetMethodParameters(method);
             var inputProperty = parameters.Properties["gmInput"];
-            parameters["gmInput"] = MatchInputType(input, inputProperty.Type.ToString(), inputProperty.IsArray);
+            parameters["gmInput"] = WmiInputType.Match(input, inputProperty.Type.ToString(), inputProperty.IsArray);
             using var result = instance.InvokeMethod(method, parameters, null);
             return Convert.ToUInt64(result["gmOutput"]);
         }
@@ -235,7 +235,12 @@ public sealed class AcerGamingWmi : IGamingFirmware, ILightBar, IFourZoneKeyboar
         }
     }
 
-    internal static object MatchInputType(object input, string type, bool isArray)
+    public void Dispose() => instance.Dispose();
+}
+
+internal static class WmiInputType
+{
+    internal static object Match(object input, string type, bool isArray)
     {
         if (isArray || input is not IConvertible) return input;
         return type switch
@@ -251,6 +256,4 @@ public sealed class AcerGamingWmi : IGamingFirmware, ILightBar, IFourZoneKeyboar
             _ => input,
         };
     }
-
-    public void Dispose() => instance.Dispose();
 }

@@ -145,11 +145,11 @@ public sealed class FourZoneKeyboardTests
     public void WmiScalarInputsMatchTheFirmwareMethodWidth()
     {
         uint zoneColor = FourZoneProtocol.ZoneColor(0, Rgb.White);
-        object input = AcerGamingWmi.MatchInputType(zoneColor, "UInt64", false);
+        object input = WmiInputType.Match(zoneColor, "UInt64", false);
         Assert.IsType<ulong>(input);
         Assert.Equal((ulong)zoneColor, input);
 
-        input = AcerGamingWmi.MatchInputType(1u, "UInt32", false);
+        input = WmiInputType.Match(1u, "UInt32", false);
         Assert.IsType<uint>(input);
         Assert.Equal(1u, input);
     }
@@ -158,7 +158,7 @@ public sealed class FourZoneKeyboardTests
     public void WmiArrayInputsAreNotCoercedFromScalars()
     {
         ulong input = FourZoneProtocol.EnableAllZones;
-        object matched = AcerGamingWmi.MatchInputType(input, "UInt8", true);
+        object matched = WmiInputType.Match(input, "UInt8", true);
         Assert.IsType<ulong>(matched);
         Assert.Equal(input, matched);
     }
