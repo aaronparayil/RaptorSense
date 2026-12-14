@@ -45,11 +45,13 @@ public static class LaptopModels
     /// Candidates whose owner ran the keyboard test and saw the right colours, with the order of calls that worked. They
     /// stay in <see cref="KeyboardCandidates"/>: the helper still takes their changes as tests, which change only the
     /// keyboard's colours and read nothing back (on the PHN16-71 the zones read back as masks, not colours). The app uses
-    /// the keyboard on these without asking for the test first. PHN16-71: issue 4, 2026-11-28.
+    /// the keyboard on these without asking for the test first. PHN16-71: issue 4, 2026-11-28; AN515-58: issue 10,
+    /// 2026-12-14.
     /// </summary>
     public static readonly IReadOnlyDictionary<string, FourZoneOrder> KeyboardTestPassed = new Dictionary<string, FourZoneOrder>
     {
         ["PHN16-71"] = FourZoneOrder.ZonesFirst,
+        ["AN515-58"] = FourZoneOrder.ZonesFirst,
     };
 
     /// <summary>The order that lit this model's keyboard in an owner's test, or null.</summary>

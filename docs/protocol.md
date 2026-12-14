@@ -251,6 +251,12 @@ Gathered on 2026-11-24, **not measured by RaptorSense**. Owners of these laptops
 
 What owners reported with 1.9.0:
 
+- **Nitro AN515-58, passed** ([issue 10](https://github.com/aaronparayil/RaptorSense/issues/10), 2026-12-14): *ZonesFirst*
+  showed red, green, blue and white in the right places, and effects, music and typing worked. `SetGamingLED` and
+  `SetGamingKBBacklight` take `UInt8[]`; `SetGamingRgbKb` takes `UInt64`. The zones read back
+  `FF00 FF0000 FF000000 FFFFFF00`, which are the zone masks, not the colours. `SetGamingLED(0xF0000000008)` was
+  refused with “Specified cast is not valid,” but the keys lit anyway. Like the PHN16-71, the app uses this order
+  without asking for the test first, and the helper still limits writes to the keyboard's colours.
 - **PHN16-71, passed** ([issue 4](https://github.com/aaronparayil/RaptorSense/issues/4), 2026-11-28): *ZonesFirst* showed
   red, green, blue and white in the right places, and effects, music and typing worked. Here `SetGamingLED` and
   `SetGamingKBBacklight` take `UInt8[]` and `SetGamingRgbKb` takes `UInt64`. The zones read back
