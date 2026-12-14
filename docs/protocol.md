@@ -249,15 +249,17 @@ Gathered on 2026-11-24, **not measured by RaptorSense**. Owners of these laptops
   a PHN14-51 ([Linuwu-Sense issue 150](https://github.com/0x7375646F/Linuwu-Sense/issues/150)): `SetGamingKBBacklight`
   `00 00 64 00 00 00 00 00 03 01 …`, then switch the zones on and colour them. The test tries the first and offers the second.
 
-What owners reported with 1.9.0:
+What owners reported:
 
-- **Nitro AN515-58, passed** ([issue 10](https://github.com/aaronparayil/RaptorSense/issues/10), 2026-12-14): *ZonesFirst*
+- **Nitro AN515-58, passed** ([issue 10](https://github.com/aaronparayil/RaptorSense/issues/10), RaptorSense 1.9.1,
+  2026-12-14): *ZonesFirst*
   showed red, green, blue and white in the right places, and effects, music and typing worked. `SetGamingLED` and
   `SetGamingKBBacklight` take `UInt8[]`; `SetGamingRgbKb` takes `UInt64`. The zones read back
   `FF00 FF0000 FF000000 FFFFFF00`, which are the zone masks, not the colours. `SetGamingLED(0xF0000000008)` was
   refused with “Specified cast is not valid,” but the keys lit anyway. Like the PHN16-71, the app uses this order
   without asking for the test first, and the helper still limits writes to the keyboard's colours.
-- **PHN16-71, passed** ([issue 4](https://github.com/aaronparayil/RaptorSense/issues/4), 2026-11-28): *ZonesFirst* showed
+- **PHN16-71, passed** ([issue 4](https://github.com/aaronparayil/RaptorSense/issues/4), RaptorSense 1.9.0,
+  2026-11-28): *ZonesFirst* showed
   red, green, blue and white in the right places, and effects, music and typing worked. Here `SetGamingLED` and
   `SetGamingKBBacklight` take `UInt8[]` and `SetGamingRgbKb` takes `UInt64`. The zones read back
   `FF00 FF0000 FF000000 FFFFFF00`, which is what was asked (the zone masks) rather than the colours, so reading back
