@@ -54,5 +54,16 @@
     "added": "2026-12-02",
     "login": "aaronparayil",
     "issue": 7
+  },
+  {
+    "file": "radialrainbow.json",
+    "name": "RadialRainbow",
+    "author": "by ThePanther",
+    "about": "",
+    "frames": 180,
+    "music": null,
+    "added": "2026-12-15",
+    "login": "nevil0910",
+    "issue": 14
   }
 ]
