@@ -65,5 +65,16 @@
     "added": "2026-12-15",
     "login": "nevil0910",
     "issue": 14
+  },
+  {
+    "file": "spiral-galaxy.json",
+    "name": "Spiral Galaxy",
+    "author": "ThePanther",
+    "about": "Spiral with Rainbow",
+    "frames": 12,
+    "music": null,
+    "added": "2026-12-15",
+    "login": "nevil0910",
+    "issue": 15
   }
 ]
