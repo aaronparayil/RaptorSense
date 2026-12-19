@@ -141,6 +141,28 @@ public sealed class FourZoneKeyboardTests
     public void EnableSetsTheUpdateBitAndAllFourZones() =>
         Assert.Equal(0x0F00_0000_0008UL, FourZoneProtocol.EnableAllZones);
 
+    [Fact]
+    public void WmiScalarInputsMatchTheFirmwareMethodWidth()
+    {
+        uint zoneColor = FourZoneProtocol.ZoneColor(0, Rgb.White);
+        object input = WmiInputType.Match(zoneColor, "UInt64", false);
+        Assert.IsType<ulong>(input);
+        Assert.Equal((ulong)zoneColor, input);
+
+        input = WmiInputType.Match(1u, "UInt32", false);
+        Assert.IsType<uint>(input);
+        Assert.Equal(1u, input);
+    }
+
+    [Fact]
+    public void WmiArrayInputsAreNotCoercedFromScalars()
+    {
+        ulong input = FourZoneProtocol.EnableAllZones;
+        object matched = WmiInputType.Match(input, "UInt8", true);
+        Assert.IsType<ulong>(matched);
+        Assert.Equal(input, matched);
+    }
+
     [Theory]
     [InlineData(0, 255, 0, 0, 0x0000_FF01u)]
     [InlineData(1, 0, 255, 0, 0x00FF_0002u)]

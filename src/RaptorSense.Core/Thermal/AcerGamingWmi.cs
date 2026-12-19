@@ -219,7 +219,8 @@ public sealed class AcerGamingWmi : IGamingFirmware, ILightBar, IFourZoneKeyboar
         try
         {
             using var parameters = instance.GetMethodParameters(method);
-            parameters["gmInput"] = input;
+            var inputProperty = parameters.Properties["gmInput"];
+            parameters["gmInput"] = WmiInputType.Match(input, inputProperty.Type.ToString(), inputProperty.IsArray);
             using var result = instance.InvokeMethod(method, parameters, null);
             return Convert.ToUInt64(result["gmOutput"]);
         }
@@ -235,4 +236,24 @@ public sealed class AcerGamingWmi : IGamingFirmware, ILightBar, IFourZoneKeyboar
     }
 
     public void Dispose() => instance.Dispose();
+}
+
+internal static class WmiInputType
+{
+    internal static object Match(object input, string type, bool isArray)
+    {
+        if (isArray || input is not IConvertible) return input;
+        return type switch
+        {
+            "UInt8" => Convert.ToByte(input),
+            "UInt16" => Convert.ToUInt16(input),
+            "UInt32" => Convert.ToUInt32(input),
+            "UInt64" => Convert.ToUInt64(input),
+            "SInt8" => Convert.ToSByte(input),
+            "SInt16" => Convert.ToInt16(input),
+            "SInt32" => Convert.ToInt32(input),
+            "SInt64" => Convert.ToInt64(input),
+            _ => input,
+        };
+    }
 }
